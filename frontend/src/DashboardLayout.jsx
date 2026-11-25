@@ -170,13 +170,13 @@ export default function DashboardLayout({
             </span>
           </section>
 
-          {!verified && (
-            <p className="verification-notice">
-              Your account verification is pending. Access to this
-              dashboard does not mean your account is approved for
-              food redistribution activities.
-            </p>
-          )}
+          {(user.role === "ngo" || user.role === "volunteer") &&
+  !user.is_verified && (
+  <div className="verification-warning">
+    Your account verification is pending. Access to this dashboard does not
+    mean your account is approved for food redistribution activities.
+  </div>
+)}
 
           <div className="fb-sections">{children}</div>
 
