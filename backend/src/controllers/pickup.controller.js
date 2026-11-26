@@ -106,6 +106,7 @@ async function claimPickup(req, res) {
                 SELECT
                     r.id,
                     r.ngo_id,
+                    r.status,
                     l.id AS listing_id,
                     l.donor_id,
                     l.status AS listing_status,
